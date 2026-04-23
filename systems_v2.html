@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The System Is The Assignment</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2eb;
+    --red: #e63225;
+    --yellow: #f5c842;
+    --blue: #1a3fff;
+    --green: #1db954;
+    --gray: #888;
+    --card-bg: #141414;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 32px;
+    border-bottom: 1px solid #222;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-top .brand {
+    font-family: 'DM Mono', monospace;
+    font-size: 11pt;
+    color: var(--gray);
+    letter-spacing: 1px;
+  }
+
+  .hero-top .tags {
+    display: flex;
+    gap: 10px;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 8pt;
+    padding: 4px 10px;
+    border: 1px solid #333;
+    color: var(--gray);
+    letter-spacing: 1px;
+  }
+
+  .tag.red { border-color: var(--red); color: var(--red); }
+  .tag.yellow { border-color: var(--yellow); color: var(--yellow); }
+
+  .hero-main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px 32px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 9pt;
+    color: var(--red);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56pt, 12vw, 110pt);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+
+  .hero h1 .highlight {
+    color: var(--yellow);
+    display: block;
+  }
+
+  .hero-desc {
+    font-size: 12pt;
+    color: #aaa;
+    max-width: 520px;
+    margin-bottom: 32px;
+    line-height: 1.7;
+  }
+
+  .hero-desc strong {
+    color: var(--white);
+    font-weight: 700;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 0;
+    border: 1px solid #222;
+    width: fit-content;
+  }
+
+  .stat {
+    padding: 14px 24px;
+    border-right: 1px solid #222;
+    text-align: center;
+  }
+
+  .stat:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28pt;
+    color: var(--yellow);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 7pt;
+    color: var(--gray);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 2px;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 200pt;
+    color: #111;
+    line-height: 1;
+    pointer-events: none;
+    z-index: 1;
+    user-select: none;
+  }
+
+  /* ── THE CORE RULE ── */
+  .core-rule {
+    background: var(--red);
+    padding: 32px;
+    text-align: center;
+  }
+
+  .core-rule p {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22pt;
+    letter-spacing: 2px;
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  .core-rule span {
+    color: var(--yellow);
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 64px 32px;
+    border-bottom: 1px solid #1a1a1a;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 8pt;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36pt;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 32px;
+    line-height: 1;
+  }
+
+  /* ── PRINCIPLES ── */
+  .principles {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 0;
+  }
+
+  .principle {
+    background: var(--card-bg);
+    border: 1px solid #222;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .principle::before {
+    content: attr(data-num);
+    position: absolute;
+    top: -10px;
+    right: 12px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72pt;
+    color: #1a1a1a;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .principle h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .principle p {
+    font-size: 9pt;
+    color: #888;
+    line-height: 1.65;
+    position: relative;
+    z-index: 1;
+  }
+
+  .principle-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-bottom: 14px;
+  }
+
+  /* ── UNIT CARDS ── */
+  .units {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .unit {
+    display: grid;
+    grid-template-columns: 200px 1fr 280px;
+    background: var(--card-bg);
+    border: 1px solid #1e1e1e;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .unit:hover { border-color: #333; }
+
+  .unit-side {
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid #1e1e1e;
+  }
+
+  .unit-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64pt;
+    line-height: 1;
+    color: #1e1e1e;
+  }
+
+  .unit-weeks {
+    font-family: 'DM Mono', monospace;
+    font-size: 8pt;
+    color: var(--gray);
+    letter-spacing: 1px;
+  }
+
+  .unit-accent {
+    width: 100%;
+    height: 3px;
+    margin-bottom: 12px;
+  }
+
+  .unit-body {
+    padding: 28px 28px 28px 28px;
+    border-right: 1px solid #1e1e1e;
+  }
+
+  .unit-subject {
+    font-family: 'DM Mono', monospace;
+    font-size: 7.5pt;
+    color: var(--gray);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .unit h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20pt;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.1;
+  }
+
+  .unit-desc {
+    font-size: 9.5pt;
+    color: #888;
+    line-height: 1.65;
+    margin-bottom: 16px;
+  }
+
+  .unit-capstone {
+    background: #0d0d0d;
+    border: 1px solid #222;
+    padding: 12px 14px;
+  }
+
+  .capstone-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 7pt;
+    color: var(--gray);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .unit-capstone p {
+    font-size: 8.5pt;
+    color: var(--white);
+    line-height: 1.55;
+  }
+
+  .unit-ai {
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .ai-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 7pt;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .ai-label::before {
+    content: '✕';
+    font-size: 9pt;
+  }
+
+  .unit-ai p {
+    font-size: 8.5pt;
+    color: #666;
+    line-height: 1.65;
+    font-style: italic;
+  }
+
+  /* ── ASSESSMENT GRID ── */
+  .assess-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .assess-card {
+    background: var(--card-bg);
+    border: 1px solid #222;
+    overflow: hidden;
+  }
+
+  .assess-top {
+    padding: 16px 20px;
+    border-bottom: 1px solid #1a1a1a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .assess-top h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .assess-timing {
+    font-family: 'DM Mono', monospace;
+    font-size: 7pt;
+    color: var(--gray);
+    letter-spacing: 1px;
+  }
+
+  .assess-body {
+    padding: 18px 20px;
+  }
+
+  .assess-body p {
+    font-size: 9pt;
+    color: #888;
+    line-height: 1.65;
+    margin-bottom: 12px;
+  }
+
+  .unfakeable {
+    background: #0d0d0d;
+    border-left: 2px solid var(--red);
+    padding: 10px 12px;
+    margin-top: 4px;
+  }
+
+  .unfakeable-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 6.5pt;
+    color: var(--red);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .unfakeable p {
+    font-size: 8pt;
+    color: #666;
+    margin-bottom: 0;
+    font-style: italic;
+  }
+
+  /* ── RUBRIC ── */
+  .rubric-scroll {
+    overflow-x: auto;
+    margin-top: 8px;
+  }
+
+  .rubric {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+    min-width: 700px;
+  }
+
+  .rubric th {
+    background: #111;
+    color: var(--gray);
+    font-family: 'DM Mono', monospace;
+    font-size: 7.5pt;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    text-align: left;
+    border: 1px solid #1e1e1e;
+  }
+
+  .rubric th:first-child { color: var(--white); }
+
+  .rubric td {
+    padding: 10px 14px;
+    border: 1px solid #1a1a1a;
+    vertical-align: top;
+    line-height: 1.55;
+    color: #777;
+  }
+
+  .rubric tr:hover td { background: #111; }
+
+  .rubric td:first-child {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 8.5pt;
+    color: var(--white);
+    background: #111;
+    width: 160px;
+  }
+
+  /* ── WEEK TIMELINE ── */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 2px;
+    margin-top: 8px;
+  }
+
+  .tl-week {
+    background: var(--card-bg);
+    border: 1px solid #1e1e1e;
+    padding: 14px 12px;
+    text-align: center;
+  }
+
+  .tl-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18pt;
+    line-height: 1;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .tl-unit {
+    font-family: 'DM Mono', monospace;
+    font-size: 6.5pt;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .tl-desc {
+    font-size: 7.5pt;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  .tl-capstone {
+    margin-top: 8px;
+    padding: 4px 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 6pt;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  /* ── RESEARCH STRIP ── */
+  .research-strip {
+    background: #0d0d0d;
+    border: 1px solid #1e1e1e;
+    padding: 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 0;
+  }
+
+  .research-strip h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20pt;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .research-strip p {
+    font-size: 9pt;
+    color: #666;
+    line-height: 1.7;
+  }
+
+  .research-strip ul {
+    list-style: none;
+    margin-top: 12px;
+  }
+
+  .research-strip li {
+    font-size: 9pt;
+    color: #666;
+    line-height: 1.6;
+    padding: 6px 0;
+    border-bottom: 1px solid #1a1a1a;
+    display: flex;
+    gap: 10px;
+  }
+
+  .research-strip li::before {
+    content: '→';
+    color: var(--green);
+    flex-shrink: 0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 24px 32px;
+    border-top: 1px solid #1a1a1a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 8pt;
+    color: #444;
+  }
+
+  footer a { color: var(--red); text-decoration: none; }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: #333; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-top">
+    <div class="brand">CEDRIC LEE / CURRICULUM DESIGN</div>
+    <div class="tags">
+      <div class="tag red">GRADES 9–12</div>
+      <div class="tag yellow">9 WEEKS</div>
+      <div class="tag">CROSS-DISCIPLINARY</div>
+      <div class="tag">SYSTEMS THINKING</div>
+    </div>
+  </div>
+
+  <div class="hero-main">
+    <div class="hero-eyebrow">// NEW UNIT — 2026</div>
+    <h1>THE SYSTEM<span class="highlight">IS THE ASSIGNMENT</span></h1>
+    <p class="hero-desc">A high school curriculum where <strong>AI cannot do the work for you</strong> — because the work requires being present, thinking live, and knowing the world you actually live in.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Units</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">9</span>
+        <span class="stat-label">Weeks</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Live Defenses</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">0</span>
+        <span class="stat-label">Essays AI Can Write</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-bg-text">SYS</div>
+</div>
+
+<!-- CORE RULE -->
+<div class="core-rule">
+  <p>IF AN AI CAN COMPLETE THE ASSESSMENT — <span>IT'S NOT ON THIS SYLLABUS</span></p>
+</div>
+
+<!-- DESIGN PRINCIPLES -->
+<div class="section">
+  <div class="section-label">// Design Principles</div>
+  <div class="section-title">HOW THIS IS BUILT</div>
+  <div class="principles">
+    <div class="principle" data-num="1">
+      <div class="principle-dot" style="background:var(--red)"></div>
+      <h4>Thinking Must Be Observable Live</h4>
+      <p>Every unit ends with a live defense. Students respond to questions they haven't prepared for. You cannot outsource real-time reasoning to an AI the night before.</p>
+    </div>
+    <div class="principle" data-num="2">
+      <div class="principle-dot" style="background:var(--yellow)"></div>
+      <h4>Local Context Is the Lock</h4>
+      <p>Assessments are anchored to systems students actually inhabit — their school, their neighborhood, their community. AI doesn't know what your cafeteria policy actually does to behavior.</p>
+    </div>
+    <div class="principle" data-num="3">
+      <div class="principle-dot" style="background:var(--green)"></div>
+      <h4>The Trail of Thinking Is Scored</h4>
+      <p>Students document their reasoning as they go — including what they were wrong about. The evolution of thinking is assessed, not just the final answer.</p>
+    </div>
+  </div>
+</div>
+
+<!-- UNITS -->
+<div class="section">
+  <div class="section-label">// The Three Units</div>
+  <div class="section-title">WHAT YOU'LL DO</div>
+  <div class="units">
+
+    <div class="unit">
+      <div class="unit-side">
+        <div>
+          <div class="unit-accent" style="background:var(--blue)"></div>
+          <div class="unit-num" style="color:#1a2a4a">01</div>
+        </div>
+        <div class="unit-weeks">WEEKS 1–3</div>
+      </div>
+      <div class="unit-body">
+        <div class="unit-subject">ELA / Social Studies</div>
+        <h3>THE RULES WE LIVE BY:<br>MAPPING SYSTEMS OF POWER</h3>
+        <p class="unit-desc">Pick a real system you're inside right now — school discipline policy, your neighborhood's zoning rules, how social media decides what you see. Map it: what goes in, what comes out, who benefits, who doesn't. Interview someone actually affected by it. Build the map over three weeks and watch your own thinking change.</p>
+        <div class="unit-capstone">
+          <div class="capstone-label">⚡ Capstone — Live Systems Defense</div>
+          <p>Present your map. Field 10 minutes of challenge questions from your class. Scored on how you think on your feet — not how pretty the map looks.</p>
+        </div>
+      </div>
+      <div class="unit-ai">
+        <div class="ai-label">AI Can't Do This Because</div>
+        <p>The system you chose is local and specific. The person you interviewed is real. The challenge questions are live and unpredictable. There's no script to generate in advance.</p>
+      </div>
+    </div>
+
+    <div class="unit">
+      <div class="unit-side">
+        <div>
+          <div class="unit-accent" style="background:var(--red)"></div>
+          <div class="unit-num" style="color:#2a0a08">02</div>
+        </div>
+        <div class="unit-weeks">WEEKS 4–6</div>
+      </div>
+      <div class="unit-body">
+        <div class="unit-subject">Science / Math / Ethics</div>
+        <h3>FEEDBACK LOOPS:<br>WHEN SYSTEMS BREAK AND WHY</h3>
+        <p class="unit-desc">Study a real system failure — a public health crisis, an environmental collapse, a financial meltdown. Reverse-engineer the feedback loops that caused it. Find the exact moment where a different decision could have changed everything. Then model what that different decision would have produced. Your partner stress-tests your model.</p>
+        <div class="unit-capstone">
+          <div class="capstone-label">⚡ Capstone — Intervention Tribunal</div>
+          <p>Argue your proposed intervention to a panel that includes a real community stakeholder. Respond to objections from someone with actual skin in the game.</p>
+        </div>
+      </div>
+      <div class="unit-ai">
+        <div class="ai-label">AI Can't Do This Because</div>
+        <p>The community stakeholder brings knowledge no AI has. Responding to a real person's lived experience requires presence and empathy — not pattern-matched text.</p>
+      </div>
+    </div>
+
+    <div class="unit">
+      <div class="unit-side">
+        <div>
+          <div class="unit-accent" style="background:var(--green)"></div>
+          <div class="unit-num" style="color:#0a1f0f">03</div>
+        </div>
+        <div class="unit-weeks">WEEKS 7–9</div>
+      </div>
+      <div class="unit-body">
+        <div class="unit-subject">Cross-Disciplinary Capstone</div>
+        <h3>DESIGN THE INTERVENTION:<br>SYSTEMS CHANGE IN PRACTICE</h3>
+        <p class="unit-desc">Take everything from Units 1 and 2. Propose a real, implementable change to a system you've studied. Build the full case: system map, failure analysis, stakeholder impact, 90-day plan. Then — and this is the hard part — identify three ways your own proposal could fail and explain how you'd catch each failure early before it blows up.</p>
+        <div class="unit-capstone">
+          <div class="capstone-label">⚡ Capstone — Public Pitch & Interrogation</div>
+          <p>Present to an audience that includes someone with actual decision-making power in the system. Be honest about your proposal's weaknesses while still defending it.</p>
+        </div>
+      </div>
+      <div class="unit-ai">
+        <div class="ai-label">AI Can't Do This Because</div>
+        <p>The audience is real. The feedback is live. Defending your argument's weaknesses with honesty while still holding your position is judgment no AI can perform for you.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- WEEK TIMELINE -->
+<div class="section">
+  <div class="section-label">// Week by Week</div>
+  <div class="section-title">THE FULL 9 WEEKS</div>
+  <div class="timeline">
+    <div class="tl-week">
+      <span class="tl-num" style="color:var(--blue)">1</span>
+      <span class="tl-unit" style="color:var(--blue)">Unit 1</span>
+      <div class="tl-desc">Choose your system. Start observation log. Map the stakeholders.</div>
+    </div>
+    <div class="tl-week">
+      <span class="tl-num" style="color:var(--blue)">2</span>
+      <span class="tl-unit" style="color:var(--blue)">Unit 1</span>
+      <div class="tl-desc">Conduct interview. Draft first system map. Peer critique session.</div>
+    </div>
+    <div class="tl-week">
+      <span class="tl-num" style="color:var(--blue)">3</span>
+      <span class="tl-unit" style="color:var(--blue)">Unit 1</span>
+      <div class="tl-desc">Revise map.</div>
+      <div class="tl-capstone" style="background:#0d1a2e; color:var(--blue); border:1px solid #1a3fff">⚡ LIVE DEFENSE</div>
+    </div>
+    <div class="tl-week">
+      <span class="tl-num" style="color:var(--red)">4</span>
+      <span class="tl-unit" style="color:var(--red)">Unit 2</span>
+      <div class="tl-desc">Select failure case. Begin causal chain analysis.</div>
+    </div>
+    <div class="tl-week">
+      <span class="tl-num" style="color:var(--red)">5</span>
+      <span class="tl-unit" style="color:var(--red)">Unit 2</span>
+      <div class="tl-desc">Model alternate decision. Pair stress-test. Document disagreements.</div>
+    </div>
+    <div class="tl-week">
+      <span class="tl-num" style="color:var(--red)">6</span>
+      <span class="tl-unit" style="color:var(--red)">Unit 2</span>
+      <div class="tl-desc">Community stakeholder joins.</div>
+      <div class="tl-capstone" style="background:#1a0a08; color:var(--red); border:1px solid var(--red)">⚡ TRIBUNAL</div>
+    </div>
+    <div class="tl-week">
+      <span class="tl-num" style="color:var(--green)">7</span>
+      <span class="tl-unit" style="color:var(--green)">Unit 3</span>
+      <div class="tl-desc">Synthesize Units 1–2. Draft intervention proposal.</div>
+    </div>
+    <div class="tl-week">
+      <span class="tl-num" style="color:var(--green)">8</span>
+      <span class="tl-unit" style="color:var(--green)">Unit 3</span>
+      <div class="tl-desc">Failure mode analysis. Stakeholder impact mapping.</div>
+    </div>
+    <div class="tl-week">
+      <span class="tl-num" style="color:var(--green)">9</span>
+      <span class="tl-unit" style="color:var(--green)">Unit 3</span>
+      <div class="tl-desc">Public audience.</div>
+      <div class="tl-capstone" style="background:#0a1f0f; color:var(--green); border:1px solid var(--green)">⚡ PUBLIC PITCH</div>
+    </div>
+  </div>
+</div>
+
+<!-- ASSESSMENT -->
+<div class="section">
+  <div class="section-label">// Assessment Architecture</div>
+  <div class="section-title">HOW YOU'RE GRADED</div>
+  <div class="assess-grid">
+    <div class="assess-card">
+      <div class="assess-top">
+        <h4>Observation Log</h4>
+        <div class="assess-timing">ALL 9 WEEKS</div>
+      </div>
+      <div class="assess-body">
+        <p>A running record of your reasoning — not your conclusions. What did you notice? What did you change your mind about? What question still doesn't have an answer? Reviewed weekly. Scored on intellectual honesty and the quality of questions raised.</p>
+        <div class="unfakeable">
+          <div class="unfakeable-label">Why You Can't Fake This</div>
+          <p>Nine weeks of genuine confusion leaves a trail. AI-generated entries have no continuity of real uncertainty. Your teacher will see the difference.</p>
+        </div>
+      </div>
+    </div>
+    <div class="assess-card">
+      <div class="assess-top">
+        <h4>Live Defense Protocol</h4>
+        <div class="assess-timing">WEEKS 3, 6, 9</div>
+      </div>
+      <div class="assess-body">
+        <p>Three capstone defenses across the unit. You present, then field questions you haven't prepared for. Scored on reasoning under pressure, integrating new information in real time, and honesty when you're wrong.</p>
+        <div class="unfakeable">
+          <div class="unfakeable-label">Why You Can't Fake This</div>
+          <p>Live questioning is unpredictable. A student who didn't do the thinking cannot respond to a challenge they've never seen. The defense surfaces exactly this gap.</p>
+        </div>
+      </div>
+    </div>
+    <div class="assess-card">
+      <div class="assess-top">
+        <h4>Peer Interrogation Record</h4>
+        <div class="assess-timing">WEEKS 2, 5, 8</div>
+      </div>
+      <div class="assess-body">
+        <p>You and a partner formally stress-test each other's work. Find one assumption, one missing variable, one potential failure. Both of you are scored — the challenger and the challenged.</p>
+        <div class="unfakeable">
+          <div class="unfakeable-label">Why You Can't Fake This</div>
+          <p>Challenging a peer's specific argument about a specific local system requires actually reading it. Generic AI pushback is immediately obvious to everyone in the room.</p>
+        </div>
+      </div>
+    </div>
+    <div class="assess-card">
+      <div class="assess-top">
+        <h4>Failure Mode Analysis</h4>
+        <div class="assess-timing">UNIT 3 — WEEKS 8–9</div>
+      </div>
+      <div class="assess-body">
+        <p>Name three specific ways your own proposal could fail. Explain how you'd detect each failure before it's too late. Scored on specificity and the intellectual courage to be honest about your own blind spots.</p>
+        <div class="unfakeable">
+          <div class="unfakeable-label">Why You Can't Fake This</div>
+          <p>AI can generate generic failure modes. It cannot generate the ones that are true of your specific argument about your specific system. Only you know that.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RUBRIC -->
+  <div style="margin-top:24px">
+    <div class="section-label" style="margin-bottom:12px">// Scoring Rubric</div>
+    <div class="rubric-scroll">
+      <table class="rubric">
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>4 — Exceeds</th>
+            <th>3 — Meets</th>
+            <th>2 — Approaching</th>
+            <th>1 — Beginning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Systems Thinking</td>
+            <td>Maps feedback loops, unintended consequences, and power dynamics with precision</td>
+            <td>Accurately identifies key components and at least one feedback loop</td>
+            <td>Identifies components but treats them as isolated, not connected</td>
+            <td>Describes surface features without identifying systemic relationships</td>
+          </tr>
+          <tr>
+            <td>Reasoning Under Pressure</td>
+            <td>Integrates new info in real time; revises with intellectual honesty; holds ground when warranted</td>
+            <td>Responds to most challenges with relevant reasoning; acknowledges valid pushback</td>
+            <td>Often restates rather than engages; avoids conceding valid points</td>
+            <td>Cannot respond beyond prepared material; deflects or shuts down</td>
+          </tr>
+          <tr>
+            <td>Evidence Quality</td>
+            <td>Claims are specific, locally grounded, and traceable to sources or direct observation</td>
+            <td>Most claims supported; sources credible and relevant</td>
+            <td>Some claims unsupported; evidence occasionally generic</td>
+            <td>Claims mostly asserted without evidence</td>
+          </tr>
+          <tr>
+            <td>Intellectual Honesty</td>
+            <td>Proactively identifies weaknesses in own argument; distinguishes known from assumed</td>
+            <td>Acknowledges limitations when asked; distinguishes evidence from inference</td>
+            <td>Avoids weaknesses unless directly challenged</td>
+            <td>Does not acknowledge uncertainty; presents all claims with equal confidence</td>
+          </tr>
+          <tr>
+            <td>Process Documentation</td>
+            <td>Log shows genuine evolution of thinking; confusion and revision are visible and traceable</td>
+            <td>Log shows meaningful engagement most weeks; reasoning visible</td>
+            <td>Entries present but surface-level; limited evidence of revision</td>
+            <td>Log is sparse, generic, or inconsistent; no thinking trail</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- RESEARCH -->
+<div class="section" style="border-bottom:none; padding-bottom:0">
+  <div class="section-label">// Research Foundation</div>
+  <div class="section-title">WHERE THIS COMES FROM</div>
+  <div class="research-strip">
+    <div>
+      <h3>AI FORT INSPECTOR RESEARCH</h3>
+      <p>This curriculum grew from active international research on how students — especially neurodivergent learners — calibrate trust in AI outputs. The AI Fort Inspector project (UC Berkeley, Canterbury Christ Church University, University of Melbourne) examines the gap between AI confidence signals and actual AI reliability.</p>
+      <p style="margin-top:10px; color:#555">Core finding: students who can't distinguish AI reasoning from their own have a trust calibration problem. Assessment redesign is the intervention.</p>
+    </div>
+    <div>
+      <h3>WHAT THIS OPERATIONALIZES</h3>
+      <ul>
+        <li>Assessment that requires thinking AI cannot perform on your behalf</li>
+        <li>Local and relational context as the security layer</li>
+        <li>Process documentation that makes thinking visible over time</li>
+        <li>Live defense as the only reliable measure of real understanding</li>
+        <li>Intellectual honesty as a scoreable, teachable disposition</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div>CEDRIC LEE · K–12 AI LITERACY EDUCATOR · STANFORD D.SCHOOL FELLOW</div>
+  <div><a href="https://cedricxlee-cmyk.github.io/curriculum-portfolio">FULL PORTFOLIO →</a></div>
+</footer>
+
+</body>
+</html>
